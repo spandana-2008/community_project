@@ -1,0 +1,396 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized library manager or librarian with administrative permissions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "librarian"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Registered college student eligible to borrow library books.",
+      "type": "object",
+      "properties": {
+        "libraryId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["libraryId", "name", "email", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Book inventory item in the college library catalog.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "isbn": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "shelfCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "totalQuantity": {
+          "type": "integer"
+        },
+        "availableQuantity": {
+          "type": "integer"
+        },
+        "issuedQuantity": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "author",
+        "isbn",
+        "category",
+        "totalQuantity",
+        "availableQuantity",
+        "issuedQuantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Book issue and return transaction record.",
+      "type": "object",
+      "properties": {
+        "bookId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "bookAuthor": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "bookIsbn": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "bookCoverUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentLibraryId": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "studentPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "issuedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "returnedDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["issued", "overdue", "returned"]
+        },
+        "reminderCount": {
+          "type": "integer"
+        },
+        "lastReminderType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastReminderDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bookId",
+        "bookTitle",
+        "bookAuthor",
+        "studentId",
+        "studentLibraryId",
+        "studentName",
+        "studentEmail",
+        "issuedDate",
+        "dueDate",
+        "status",
+        "reminderCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Automatic or manual due-date reminder sent to a student.",
+      "type": "object",
+      "properties": {
+        "loanId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentLibraryId": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "studentPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "reminderType": {
+          "type": "string",
+          "enum": ["due_3_days", "due_tomorrow", "due_today", "overdue_alert", "manual_notice"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["email", "sms", "portal"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "acknowledged"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "loanId",
+        "bookId",
+        "bookTitle",
+        "studentId",
+        "studentLibraryId",
+        "studentName",
+        "studentEmail",
+        "reminderType",
+        "channel",
+        "status",
+        "dueDate",
+        "message",
+        "createdAt"
+      ]
+    },
+    "LibraryPolicy": {
+      "title": "LibraryPolicy",
+      "description": "Library borrowing durations and automatic reminder schedule policy.",
+      "type": "object",
+      "properties": {
+        "defaultLoanDays": {
+          "type": "integer"
+        },
+        "firstReminderDays": {
+          "type": "integer"
+        },
+        "urgentReminderDays": {
+          "type": "integer"
+        },
+        "autoSweepEnabled": {
+          "type": "boolean"
+        },
+        "reminderSignature": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "defaultLoanDays",
+        "firstReminderDays",
+        "urgentReminderDays",
+        "autoSweepEnabled",
+        "reminderSignature",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized librarian and administrator accounts."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Registered college student profiles and library ID cards."
+    },
+    "/books/{bookId}": {
+      "schema": { "$ref": "#/entities/Book" },
+      "description": "College library book catalog and real-time copy inventory."
+    },
+    "/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/Loan" },
+      "description": "Active and historical book borrowing and return records."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Automated and manual due-date reminder logs."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/LibraryPolicy" },
+      "description": "Global library policy and automatic reminder configuration."
+    }
+  }
+}

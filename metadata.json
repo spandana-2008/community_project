@@ -1,0 +1,6 @@
+{
+  "name": "Smart Library",
+  "description": "College library management and automatic due-date reminder system with dedicated admin and student portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
